@@ -49,29 +49,27 @@
         <article class="card reveal">
           <span class="card-eyebrow">Agentic AI</span>
           <h3 class="card-title">🤝 Warm Intro</h3>
-          <p class="card-desc">Turns a resume + your own LinkedIn network export into a ranked outreach plan — warm-intro contacts, matching public job postings, and drafted (not auto-sent) outreach messages. Built for public reuse, not just a demo.</p>
+          <p class="card-desc">A guided, conversational agent: drop your resume, get a shortlist of 5 target roles with application links and 5 people to reach out to, sourced from your own LinkedIn network and/or an Apollo search. Public, open source, and built to be improved by anyone.</p>
           <ul class="card-highlights">
-            <li>Deterministic recruiter scoring, LLM only where synthesis is genuinely needed</li>
-            <li>Public no-auth APIs only (Greenhouse, Lever) — no scraping, no ToS risk</li>
-            <li>No hardcoded keys; PII never cached across sessions</li>
+            <li>Two recruiter-sourcing paths (LinkedIn export, Apollo search) scored by the same deterministic function</li>
+            <li>Job matching weighted by location and salary range, not just keywords</li>
+            <li>No hardcoded keys; PII never cached across sessions; open to contributions on GitHub</li>
           </ul>
           <div class="pill-row">
-            <span class="pill">Streamlit</span><span class="pill">Gemini 1.5 Flash</span><span class="pill">Greenhouse/Lever APIs</span>
+            <span class="pill">Streamlit</span><span class="pill">Gemini 1.5 Flash</span><span class="pill">Apollo API</span><span class="pill">Greenhouse/Lever APIs</span>
           </div>
           <details>
             <summary>View architecture</summary>
             <pre class="mermaid">
-flowchart LR
+flowchart TD
     A[Resume upload/paste] --> B[resume_parser.extract_text]
     B --> C[resume_profile.build_profile - Gemini]
-    D[LinkedIn Connections.csv] --> E[connections.rank_contacts - deterministic]
-    C --> F[job_boards.aggregate_jobs - Greenhouse+Lever]
-    C --> G[outreach.generate_resume_feedback - Gemini]
-    E --> H[User selects contacts]
-    H --> I[outreach.draft_outreach_messages - Gemini]
-    F --> J[Job matches UI]
-    G --> K[Resume feedback UI]
-    I --> L[Editable outreach drafts UI]
+    D[LinkedIn Connections.csv] --> F[connections.merge_contacts - deterministic]
+    E[Apollo search - optional] --> F
+    C --> G[job_boards.aggregate_jobs - location+salary aware]
+    F --> H[shortlist.build_shortlist]
+    G --> H
+    H --> I[Top 5 roles + top 5 contacts]
             </pre>
           </details>
           <div class="card-links">
