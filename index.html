@@ -1,0 +1,285 @@
+<title>Claudia Joppert — Senior Data / AI / Analytics Engineer</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Portfolio of Claudia Joppert — high-throughput data pipelines and production AI agent systems." />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/animations.css" />
+
+<nav class="nav">
+  <a href="#top" class="nav-wordmark">claudiajoppert</a>
+  <ul class="nav-links">
+    <li><a href="#systems">Systems</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+  <p class="hero-eyebrow">Senior Data / AI / Analytics Engineer</p>
+  <h1 class="hero-title">Systems at the intersection of high-throughput data and production AI agents</h1>
+  <p class="hero-sub">
+    I build the deterministic, testable business logic underneath the model — not just the demo on top of it.
+    Five systems below: an agentic career-search tool, a rigorous A/B testing engine, a RAG chatbot with
+    citations, a benchmarked high-throughput event pipeline, and a geospatial risk simulator.
+  </p>
+  <div class="hero-ctas">
+    <a href="#systems" class="btn btn-primary">View Systems ↓</a>
+    <a href="#contact" class="btn btn-secondary">Contact</a>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="systems">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Featured Systems</p>
+        <h2 class="section-title">Five systems, five real problems</h2>
+        <p class="section-desc">Every project below runs locally in under 30 seconds and links to real code — no fabricated metrics, no placeholder cards.</p>
+      </div>
+
+      <div class="systems-grid">
+
+        <article class="card reveal">
+          <span class="card-eyebrow">Agentic AI</span>
+          <h3 class="card-title">🤝 Warm Intro</h3>
+          <p class="card-desc">Turns a resume + your own LinkedIn network export into a ranked outreach plan — warm-intro contacts, matching public job postings, and drafted (not auto-sent) outreach messages. Built for public reuse, not just a demo.</p>
+          <ul class="card-highlights">
+            <li>Deterministic recruiter scoring, LLM only where synthesis is genuinely needed</li>
+            <li>Public no-auth APIs only (Greenhouse, Lever) — no scraping, no ToS risk</li>
+            <li>No hardcoded keys; PII never cached across sessions</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">Streamlit</span><span class="pill">Gemini 1.5 Flash</span><span class="pill">Greenhouse/Lever APIs</span>
+          </div>
+          <details>
+            <summary>View architecture</summary>
+            <pre class="mermaid">
+flowchart LR
+    A[Resume upload/paste] --> B[resume_parser.extract_text]
+    B --> C[resume_profile.build_profile - Gemini]
+    D[LinkedIn Connections.csv] --> E[connections.rank_contacts - deterministic]
+    C --> F[job_boards.aggregate_jobs - Greenhouse+Lever]
+    C --> G[outreach.generate_resume_feedback - Gemini]
+    E --> H[User selects contacts]
+    H --> I[outreach.draft_outreach_messages - Gemini]
+    F --> J[Job matches UI]
+    G --> K[Resume feedback UI]
+    I --> L[Editable outreach drafts UI]
+            </pre>
+          </details>
+          <div class="card-links">
+            <a href="https://github.com/claudiajoppert/warm-intro-agent">GitHub repo →</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <span class="card-eyebrow">Statistical Analysis</span>
+          <h3 class="card-title">🧪 Experiment Lab</h3>
+          <p class="card-desc">An A/B test analyzer with real statistical rigor: two-proportion significance testing, confidence intervals, a power/MDE calculator, and a sample-ratio-mismatch check that catches broken experiments before they're trusted.</p>
+          <ul class="card-highlights">
+            <li>Every stats function verified against known textbook expectations</li>
+            <li>SRM check flags broken randomization before any p-value is trusted</li>
+            <li>Fully functional with zero API key; optional LLM summary layer on top</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">scipy</span><span class="pill">Plotly</span><span class="pill">Streamlit</span>
+          </div>
+          <details>
+            <summary>View architecture</summary>
+            <pre class="mermaid">
+flowchart LR
+    A[Upload CSV or generate synthetic experiment] --> B[two-proportion z-test + CI]
+    B --> C[Power / MDE calculator]
+    B --> D[SRM check - chi-square]
+    B -.optional.-> E[Gemini plain-English summary]
+    C --> F[Ship / no-ship recommendation]
+    D --> F
+    E --> F
+            </pre>
+          </details>
+          <div class="card-links">
+            <a href="https://github.com/claudiajoppert/experiment-lab">GitHub repo →</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <span class="card-eyebrow">RAG · Healthcare</span>
+          <h3 class="card-title">🩻 ClinicalQA</h3>
+          <p class="card-desc">A retrieval-augmented chatbot over 150 synthetic patient records (Synthea-generated FHIR data). Grounded answers only — cites which patient records it draws from, says "not enough information" rather than guessing.</p>
+          <ul class="card-highlights">
+            <li>TF-IDF retrieval — no API key or paid embedding call needed to index</li>
+            <li>Correctly resolves FHIR medication references across sibling resources</li>
+            <li>Honest about scope: 150 of 1,135 generated patients, stated plainly</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">scikit-learn</span><span class="pill">Gemini 1.5 Flash</span><span class="pill">FHIR</span>
+          </div>
+          <details>
+            <summary>View architecture</summary>
+            <pre class="mermaid">
+flowchart LR
+    A[Synthea FHIR bundles - 150 patients] --> B[fhir_ingest: flatten to summaries]
+    B --> C[TF-IDF index - built at startup]
+    D[User question] --> E[retrieve: cosine similarity top-k]
+    C --> E
+    E --> F[Gemini grounded answer + citations]
+    F --> G[Streamlit chat UI]
+            </pre>
+          </details>
+          <div class="card-links">
+            <a href="https://github.com/claudiajoppert/clinical-records-qa">GitHub repo →</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <span class="card-eyebrow">High-Throughput Pipeline</span>
+          <h3 class="card-title">⚡ Order Pulse</h3>
+          <p class="card-desc">A synthetic grocery order-event pipeline with a real, measured performance story: parallel feature processing, DuckDB windowed aggregation, and a throughput/latency benchmark across worker counts — numbers measured on-machine, not invented.</p>
+          <ul class="card-highlights">
+            <li>~2.3× throughput scaling 1→8 workers (3,194 → 7,273 events/sec, measured)</li>
+            <li>Correctness detail: switched to <code>INSERT BY NAME</code> after catching a silent column-swap bug from positional insert</li>
+            <li>Reproducible: <code>python benchmark.py</code> regenerates the numbers</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">DuckDB</span><span class="pill">multiprocessing</span><span class="pill">Plotly</span>
+          </div>
+          <details>
+            <summary>View architecture</summary>
+            <pre class="mermaid">
+flowchart LR
+    A[Synthetic order-event generator] --> B[Producer/consumer - multiprocessing]
+    B --> C[DuckDB windowed aggregation]
+    C --> D[Streamlit dashboard - live metrics]
+    A --> E[benchmark.py - throughput + p99 latency]
+    E --> D
+            </pre>
+          </details>
+          <div class="card-links">
+            <a href="https://github.com/claudiajoppert/order-pulse-pipeline">GitHub repo →</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <span class="card-eyebrow">Geospatial Simulation</span>
+          <h3 class="card-title">🚚 Delivery Latency & Route Risk Analyzer</h3>
+          <p class="card-desc">Simulates how order batching and traffic congestion compound into delivery ETA and late-delivery risk across San Diego routes, with a transparent, decomposed risk score instead of a black-box number.</p>
+          <ul class="card-highlights">
+            <li>Latency breakdown attributes ETA to base route, batching penalty, and traffic — not a black box</li>
+            <li>Fully reactive live map (PyDeck) recomputes on every slider change</li>
+            <li>Honest heuristic labeling — explicitly not a trained model or real traffic feed</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">PyDeck</span><span class="pill">Plotly</span><span class="pill">Streamlit</span>
+          </div>
+          <details>
+            <summary>View architecture</summary>
+            <pre class="mermaid">
+flowchart LR
+    A[Sidebar controls - stack size, traffic, route] --> B[Risk calculation engine]
+    B --> C[0-100 risk score]
+    B --> D[Latency driver breakdown]
+    A --> E[interpolate_stops]
+    E --> F[PyDeck map]
+    C --> G[KPI cards + risk meter]
+            </pre>
+          </details>
+          <div class="card-links">
+            <a href="https://github.com/claudiajoppert/geospatial-delivery-risk-simulator">GitHub repo →</a>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="reveal" style="text-align:center; margin-top: 40px; color: var(--text-secondary); font-size: 0.9rem;">
+        More projects:
+        <a href="https://github.com/claudiajoppert/pcos-insurance-app">Chronic Condition Insurance Guide</a> ·
+        <a href="https://github.com/ccjoppert/Cleaning-and-Analysis">Data Cleaning &amp; Analysis Portfolio</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Technical Skills Matrix</p>
+        <h2 class="section-title">What's actually behind these systems</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3>AI Systems &amp; Agents</h3>
+          <ul>
+            <li>Multi-step agentic pipelines (extract → compute → generate)</li>
+            <li>LLM structured-output extraction with defensive parsing</li>
+            <li>Retrieval-augmented generation with source citations</li>
+            <li>Prompt engineering with explicit grounding constraints</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Data Engineering &amp; Pipelines</h3>
+          <ul>
+            <li>Parallel processing (multiprocessing) with measured throughput</li>
+            <li>DuckDB windowed OLAP aggregation</li>
+            <li>Geospatial simulation &amp; interactive rendering</li>
+            <li>ETL / data cleaning at the notebook and app level</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Statistical Analysis</h3>
+          <ul>
+            <li>Two-proportion significance testing &amp; confidence intervals</li>
+            <li>Power analysis / minimum detectable effect calculation</li>
+            <li>Sample-ratio-mismatch detection</li>
+            <li>Hypothesis testing, A/B testing, linear regression</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Core CS &amp; Languages</h3>
+          <ul>
+            <li>Python 3.12 (pandas, NumPy, scikit-learn, scipy)</li>
+            <li>R 4.5.3</li>
+            <li>SQL (joins, CTEs, window functions)</li>
+            <li>Concurrency &amp; multiprocessing</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Environments &amp; Tooling</h3>
+          <ul>
+            <li>Git/GitHub version control</li>
+            <li>Streamlit Community Cloud deployment</li>
+            <li>Conda/Anaconda environment management</li>
+            <li>Jupyter / Google Colab</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap howiwork reveal">
+      <p class="section-eyebrow" style="text-align:center;">How I work</p>
+      <p>I keep deterministic, testable business logic separate from LLM calls — the part of a system that has to be correct never depends on model output. Every project here ships with a privacy note, a real requirements.txt, and no hardcoded secrets, because a portfolio a hiring manager can't actually run in 30 seconds isn't much of a portfolio.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="footer-links">
+    <a href="mailto:ccjoppert@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/claudia-joppert-888568161">LinkedIn</a>
+    <a href="https://github.com/claudiajoppert">GitHub</a>
+  </div>
+  <p>© 2026 Claudia Joppert · Built with plain HTML/CSS/JS · deployed via GitHub Pages</p>
+</footer>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "dark" });
+</script>
+<script src="js/main.js"></script>
