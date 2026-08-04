@@ -1,7 +1,7 @@
-<title>Claudia Joppert — Senior Data / AI / Analytics Engineer</title>
+<title>Claudia Joppert | Senior Data / AI / Analytics Engineer</title>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Portfolio of Claudia Joppert — high-throughput data pipelines and production AI agent systems." />
+<meta name="description" content="Portfolio of Claudia Joppert: high-throughput data pipelines and production AI agent systems." />
 <link rel="stylesheet" href="css/style.css" />
 <link rel="stylesheet" href="css/animations.css" />
 
@@ -23,11 +23,11 @@
     <div class="blob blob-4"></div>
   </div>
   <p class="hero-eyebrow">Senior Data / AI / Analytics Engineer</p>
-  <h1 class="hero-title">Systems at the intersection of high-throughput data and production AI agents</h1>
+  <h1 class="hero-title">I build high-throughput data pipelines and production AI agent systems</h1>
   <p class="hero-sub">
-    I build the deterministic, testable business logic underneath the model — not just the demo on top of it.
-    Five systems below: an agentic career-search tool, a rigorous A/B testing engine, a RAG chatbot with
-    citations, a benchmarked high-throughput event pipeline, and a geospatial risk simulator.
+    I focus on the deterministic, testable business logic underneath the model, not just the demo on top of it.
+    Below are five systems: an agentic career-search tool, an A/B testing engine, a RAG chatbot with
+    citations, a benchmarked event pipeline, and a geospatial risk simulator.
   </p>
   <div class="hero-ctas">
     <a href="#systems" class="btn btn-primary">View Systems ↓</a>
@@ -41,14 +41,14 @@
       <div class="section-header reveal">
         <p class="section-eyebrow">Featured Systems</p>
         <h2 class="section-title">Five systems, five real problems</h2>
-        <p class="section-desc">Every project below runs locally in under 30 seconds and links to real code — no fabricated metrics, no placeholder cards.</p>
+        <p class="section-desc">Every project below runs locally in under 30 seconds and links to real code. No fabricated metrics, no placeholder cards.</p>
       </div>
 
       <div class="systems-grid">
 
         <article class="card reveal">
           <span class="card-eyebrow">Agentic AI</span>
-          <h3 class="card-title">🤝 Warm Intro</h3>
+          <h3 class="card-title">Warm Intro</h3>
           <p class="card-desc">A guided, conversational agent: drop your resume, get a shortlist of 5 target roles with application links and 5 people to reach out to, sourced from your own LinkedIn network and/or an Apollo search. Public, open source, and built to be improved by anyone.</p>
           <ul class="card-highlights">
             <li>Two recruiter-sourcing paths (LinkedIn export, Apollo search) scored by the same deterministic function</li>
@@ -80,7 +80,7 @@ flowchart TD
 
         <article class="card reveal">
           <span class="card-eyebrow">Statistical Analysis</span>
-          <h3 class="card-title">🧪 Experiment Lab</h3>
+          <h3 class="card-title">Experiment Lab</h3>
           <p class="card-desc">An A/B test analyzer with real statistical rigor: two-proportion significance testing, confidence intervals, a power/MDE calculator, and a sample-ratio-mismatch check that catches broken experiments before they're trusted.</p>
           <ul class="card-highlights">
             <li>Every stats function verified against known textbook expectations</li>
@@ -110,10 +110,10 @@ flowchart LR
 
         <article class="card reveal">
           <span class="card-eyebrow">RAG · Healthcare</span>
-          <h3 class="card-title">🩻 ClinicalQA</h3>
-          <p class="card-desc">A retrieval-augmented chatbot over 150 synthetic patient records (Synthea-generated FHIR data). Grounded answers only — cites which patient records it draws from, says "not enough information" rather than guessing.</p>
+          <h3 class="card-title">ClinicalQA</h3>
+          <p class="card-desc">A retrieval-augmented chatbot over 150 synthetic patient records (Synthea-generated FHIR data). Grounded answers only: it cites which patient records it draws from and says "not enough information" rather than guessing.</p>
           <ul class="card-highlights">
-            <li>TF-IDF retrieval — no API key or paid embedding call needed to index</li>
+            <li>TF-IDF retrieval, so no API key or paid embedding call is needed to index</li>
             <li>Correctly resolves FHIR medication references across sibling resources</li>
             <li>Honest about scope: 150 of 1,135 generated patients, stated plainly</li>
           </ul>
@@ -139,8 +139,8 @@ flowchart LR
 
         <article class="card reveal">
           <span class="card-eyebrow">High-Throughput Pipeline</span>
-          <h3 class="card-title">⚡ Order Pulse</h3>
-          <p class="card-desc">A synthetic grocery order-event pipeline with a real, measured performance story: parallel feature processing, DuckDB windowed aggregation, and a throughput/latency benchmark across worker counts — numbers measured on-machine, not invented.</p>
+          <h3 class="card-title">Order Pulse</h3>
+          <p class="card-desc">A synthetic grocery order-event pipeline with a real, measured performance story: parallel feature processing, DuckDB windowed aggregation, and a throughput/latency benchmark across worker counts. Numbers measured on-machine, not invented.</p>
           <ul class="card-highlights">
             <li>~2.3× throughput scaling 1→8 workers (3,194 → 7,273 events/sec, measured)</li>
             <li>Correctness detail: switched to <code>INSERT BY NAME</code> after catching a silent column-swap bug from positional insert</li>
@@ -167,12 +167,12 @@ flowchart LR
 
         <article class="card reveal">
           <span class="card-eyebrow">Geospatial Simulation</span>
-          <h3 class="card-title">🚚 Delivery Latency & Route Risk Analyzer</h3>
+          <h3 class="card-title">Delivery Latency & Route Risk Analyzer</h3>
           <p class="card-desc">Simulates how order batching and traffic congestion compound into delivery ETA and late-delivery risk across San Diego routes, with a transparent, decomposed risk score instead of a black-box number.</p>
           <ul class="card-highlights">
-            <li>Latency breakdown attributes ETA to base route, batching penalty, and traffic — not a black box</li>
+            <li>Latency breakdown attributes ETA to base route, batching penalty, and traffic, so it's not a black box</li>
             <li>Fully reactive live map (PyDeck) recomputes on every slider change</li>
-            <li>Honest heuristic labeling — explicitly not a trained model or real traffic feed</li>
+            <li>Honest heuristic labeling: explicitly not a trained model or real traffic feed</li>
           </ul>
           <div class="pill-row">
             <span class="pill">PyDeck</span><span class="pill">Plotly</span><span class="pill">Streamlit</span>
@@ -263,7 +263,7 @@ flowchart LR
   <section class="section">
     <div class="wrap howiwork reveal">
       <p class="section-eyebrow" style="text-align:center;">How I work</p>
-      <p>I keep deterministic, testable business logic separate from LLM calls — the part of a system that has to be correct never depends on model output. Every project here ships with a privacy note, a real requirements.txt, and no hardcoded secrets, because a portfolio a hiring manager can't actually run in 30 seconds isn't much of a portfolio.</p>
+      <p>I keep deterministic, testable business logic separate from LLM calls. The part of a system that has to be correct never depends on model output. Every project here ships with a privacy note, a real requirements.txt, and no hardcoded secrets, because a portfolio a hiring manager can't actually run in 30 seconds isn't much of a portfolio.</p>
     </div>
   </section>
 </main>
